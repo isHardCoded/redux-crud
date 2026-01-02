@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { dogAdded } from './features/dogs/dogsSlice'
+import { dogAdded, dogRemoved } from './features/dogs/dogsSlice'
 
 import s from './App.module.css'
 
@@ -48,6 +48,12 @@ export function App() {
 					<div className={s.item} key={dog.name}>
 						<p>{dog.name}</p>
 						<p>{dog.age}</p>
+						<button
+							onClick={() => dispatch(dogRemoved(dog.id))}
+							className={s.delete}
+						>
+							Delete
+						</button>
 					</div>
 				))}
 			</ul>

@@ -5,14 +5,17 @@ const dogsSlice = createSlice({
 	initialState: {
 		dogs: [
 			{
+				id: 1,
 				name: 'Oreo',
 				age: 5,
 			},
 			{
+				id: 2,
 				name: 'Joey',
 				age: 7,
 			},
 			{
+				id: 3,
 				name: 'Yazzy',
 				age: 2,
 			},

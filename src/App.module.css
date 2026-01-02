@@ -72,4 +72,12 @@ button:active {
 	padding: 15px;
 
 	border-bottom: 1px solid gainsboro;
+	position: relative;
+}
+
+.delete {
+	position: absolute;
+
+	top: 8px;
+	right: 0px;
 }
