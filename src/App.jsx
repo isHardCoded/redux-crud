@@ -1,35 +1,56 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useDispatch, useSelector } from 'react-redux'
+import { dogAdded } from './features/dogs/dogsSlice'
 
-function App() {
-  const [count, setCount] = useState(0)
+import s from './App.module.css'
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+export function App() {
+	const dogs = useSelector(state => state.dogs.dogs)
+
+	const dispatch = useDispatch()
+
+	const [name, setName] = useState('')
+	const [age, setAge] = useState('')
+
+	function handleSubmit(e) {
+		e.preventDefault()
+		dispatch(dogAdded({ name, age }))
+		setName('')
+		setAge('')
+	}
+
+	return (
+		<div className={s.root}>
+			<form onSubmit={handleSubmit}>
+				<label htmlFor='name'>Name: </label>
+				<input
+					type='text'
+					name='name'
+					onChange={e => setName(e.target.value)}
+					value={name}
+					required
+				/>
+
+				<label htmlFor='age'>Age: </label>
+				<input
+					type='text'
+					name='age'
+					onChange={e => setAge(e.target.value)}
+					value={age}
+					required
+				/>
+
+				<button type='submit'>Save</button>
+			</form>
+
+			<ul className={s.list}>
+				{dogs.map(dog => (
+					<div className={s.item} key={dog.name}>
+						<p>{dog.name}</p>
+						<p>{dog.age}</p>
+					</div>
+				))}
+			</ul>
+		</div>
+	)
 }
-
-export default App
